@@ -1,0 +1,68 @@
+# 依赖目录（核心，必须排除）
+node_modules/
+.pnp/
+.pnp.js
+
+# 测试目录（可选，根据项目是否有测试决定）
+coverage/
+
+# 构建产物（如果项目有打包/构建流程）
+dist/
+build/
+out/
+lib/
+
+# 环境变量文件（包含敏感信息）
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# npm 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# 编辑器/IDE 配置（根据你使用的工具选择保留）
+.idea/          # WebStorm/IntelliJ
+.vscode/        # VS Code（如需共享工作区配置可删除此行）
+*.swp           # Vim
+*.swo           # Vim
+.DS_Store       # macOS 系统文件
+Thumbs.db       # Windows 系统文件
+
+# 缓存文件
+.eslintcache
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnpm-store/
+
+# 进程文件
+npm-debug.log
+pid
+*.pid
+*.seed
+*.pid.lock
+
+# 日志文件
+logs
+*.log
+
+# 临时文件
+tmp/
+temp/
+
+# TypeScript 编译产物（如果使用 TS）
+*.tsbuildinfo
+*.js.map
+*.d.ts
+
+# PM2 进程管理配置（如果使用 PM2 部署）
+pm2.log
+pm2.pid
+pm2/

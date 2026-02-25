@@ -1,0 +1,44 @@
+{
+  "id": "ops-agent-console",
+  "label": "运营多Agent管控台",
+  "description": "多Agent运营管控系统，支持小红书图文发布、内容创作、数据分析",
+  "web": {
+    "route": "/ops-console",
+    "dir": "./web/dist"
+  },
+  "skills": ["./skills"],
+  "tools": true,
+  "apiRoutes": true,
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "database": {
+        "type": "string",
+        "description": "SQLite数据库路径",
+        "default": "~/.openclaw/ops-console/ops.db"
+      },
+      "agents": {
+        "type": "object",
+        "description": "预定义的Agent配置",
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "model": { "type": "string" },
+            "systemPrompt": { "type": "string" }
+          }
+        }
+      },
+      "xiaohongshu": {
+        "type": "object",
+        "description": "小红书配置",
+        "properties": {
+          "autoPublish": { "type": "boolean", "default": false },
+          "reviewRequired": { "type": "boolean", "default": true },
+          "defaultAccount": { "type": "string" }
+        }
+      }
+    },
+    "additionalProperties": true
+  }
+}

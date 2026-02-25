@@ -1,0 +1,39 @@
+{
+  "name": "@openclaw/ops-agent-console",
+  "version": "0.1.0",
+  "description": "Multi-Agent Operations Console for OpenClaw - 小红书运营多Agent管控台",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/server.js",
+    "web:dev": "cd web && npm run dev",
+    "web:build": "cd web && npm run build",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.48",
+    "better-sqlite3": "^11.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.0"
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"],
+    "web": {
+      "route": "/ops-console",
+      "dir": "./web/dist"
+    },
+    "install": {
+      "npmSpec": "@openclaw/ops-agent-console",
+      "localPath": "extensions/ops-agent-console",
+      "defaultChoice": "npm"
+    }
+  }
+}
